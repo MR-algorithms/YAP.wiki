@@ -15,7 +15,7 @@ YAP项目用于构建数据处理的流水线，用于医学图像的重建、�
 项目自2016年5月启动，目前还处于比较原始的阶段，主要目标是帮助团队成员熟悉基本结构与设计。
 
 ## 项目依赖的第三方开源项目
-* [Boost](https://sourceforge.net/projects/boost/files/boost-binaries/1.61.0/)
+* [Boost](http://www.boost.org/)
 * [FFTW](http://www.fftw.org/install/windows.html)
 * [Armadillo](http://arma.sourceforge.net/download.html)
 
