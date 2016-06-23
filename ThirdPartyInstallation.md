@@ -1,5 +1,6 @@
 # Boost
-* 根据自己的VS版本，下载[Boost](https://sourceforge.net/projects/boost/files/boost-binaries/1.61.0/)相应的.exe文件，这里以VS2015为例，点击下载boost_1_61_0-msvc-14.0-64.exe，并把它安装在D：\boost目录下面。
+* 根据自己的VS版本，下载[Boost](https://sourceforge.net/projects/boost/files/boost-binaries/1.61.0/)相应的.exe文件，这里以VS2015为例，点击下载boost_1_61_0-msvc-14.0-64.exe，并把它安装在D：\boost目录下面；
+* 在VS2015中打开Yap工程文件，右键选择PipelineUnitTests点击Properties，依次选择Configuration Properties -> VC++ Directories -> Library Directories，把D:\boost\boost_1_61_0\lib64-msvc-14.0加进去，再选择C/C++ -> General -> Additional Include Directories，把D:\boost\boost_1_61_0加进去，最后选择Linker -> Input -> Additional Dependencies，把libboost_unit_test_framework-vc140-mt-gd-1_61.lib加进去。
 
 # FFTW
 * 下载[FFTW](http://www.fftw.org/install/windows.html)Windows dll预编译版本（有32位和64位两个版本，根据项目需要选择），并解压到D:\fftw3目录下面；
@@ -13,9 +14,12 @@ lib /machine:x64 /def:libfftw3l-3.def，
 * 运行完上述命令后，会在C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin下生成以下文件：
 libfftw3-3.exp和libfftw3-3.lib，
 libfftw3f-3.exp和libfftw3f-3.lib，
-libfftw3l-3.exp和libfftw3l-3.lib，
+libfftw3l-3.exp和libfftw3l-3.lib.
+* 在D：\fftw3目录下面新建两个文件夹，分别为include和lib，将上面生成的libfftw3-3.lib、libfftw3f-3.lib和libfftw3l-3.lib三个文件拷贝到D:\fftw3\lib目录下，把下载的解压文件里面fftw3.h拷贝到D:\fftw3\include目录下，并且把解压文件里libfftw3-3.dll、libfftw3f-3和libfftw3l-3三个文件拷贝到项目生成的.exe文件所在目录；
+* 在VS2015中打开Yap工程文件，右键选择BasicRecon项目点击Properties，依次选择Configuration Properties -> VC++ Directories -> Library Directories，把D:\fftw3\lib加进去，再选择C/C++ -> General -> Additional Include Directories，把D:\fftw3\include加进去，最后Linker -> Input -> Additional Dependencies，分别加入libfftw3-3.lib、libfftw3f-3.lib和libfftw3l-3.lib.
 
 # Armadillo
 * 下载最新的[Armadillo](http://arma.sourceforge.net/download.html)压缩文件armadillo-7.200.2，并把它解压到D:\Armadillo下；
 * 下载底层矩阵运算库[BLAS](http://arma.sourceforge.net/download.html)和[LAPACK](http://arma.sourceforge.net/download.html)，在该网页下面有链接，其中有不同的版本，这里下载64位的Debug版，将它解压到D：\Armadillo\armadillo-7.200.2目录下；
-* 在VS2015中打开项目，右键选择BasicRecon项目点击Properties，依次选择Configuration Properties -> VC++ Directories -> Library Directories,把D:\Armadillo\armadillo-7.200.2\LAPACK_Debug_x64加进去，再选择C/C++ -> General -> Additional Include Directories,把D:\Armadillo\armadillo-7.200.2\include加进去，最后Linker -> Input -> Additional Dependencies,在里面加入blas_win64_MTd.lib和lapack_win64_MTd.lib
+* 在VS2015中打开Yap工程文件，右键选择BasicRecon项目点击Properties，依次选择Configuration Properties -> VC++ Directories -> Library Directories,把D:\Armadillo\armadillo-7.200.2\LAPACK_Debug_x64加进去，再选择C/C++ -> General -> Additional Include Directories,把D:\Armadillo\armadillo-7.200.2\include加进去，最后Linker -> Input -> Additional Dependencies,在里面加入blas_win64_MTd.lib和lapack_win64_MTd.lib；
+* 把D:\Armadillo\armadillo-7.200.2\LAPACK_Debug_x64里面的blas_win64_MTd.dll和lapack_win64_MTd.dll拷贝到项目生成的.exe文件所在目录下。
