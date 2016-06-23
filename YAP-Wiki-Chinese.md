@@ -1,6 +1,6 @@
 ## 项目概况
 YAP项目用于构建数据处理的流水线，用于医学图像的重建、后处理与可视化，尤其是用于磁共振成像图像。项目的应用领域或目标与一些开源项目或商业软件有重叠，如：
-* [Gadgetron](https://github.com/gedgetron/gadegetron)
+* [Gadgetorn](https://github.com/gadgetron/gadgetron)
 * [BART](https://github.com/mrirecon/bart)
 
 与上述项目相比，YAP的主要特点有：
