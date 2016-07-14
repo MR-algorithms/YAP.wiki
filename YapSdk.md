@@ -24,3 +24,34 @@
 * GetProperties: 获得属性访问接口。
 * LinkProperty: 将指定名称的属性与参数空间的参数相关联。
 * UpdateProperties: 接口用户调用这个函数来通知模块利用参数空间中的参数更新属性。
+
+## IPropertyEnumerator
+每个Processor可能会有若干Property的输入，IPropertyEnumerator用来获取不同Property。
+### Methods：
+* GetFirst
+* GetNext
+* GetProperty
+
+## IProperty
+* 定义Property，规定Property的名字，类型，和对该Property的描述。
+* 针对Property的类型，我们又定义了四种PropertyType（枚举变量），分别是PropertyBool、PropertyInt、PropertyFloat和PropertyString。
+
+### Methods:
+* GetName
+* GetType
+* GetDescription
+
+## IPortEnumerator
+每个Processor会有输入和输出Port若干个，IPortEnumerator用来获取这些的Port。
+### Methods:
+* GetFirstPort
+* GetNextPort
+* GetPort
+
+## IPort
+Port是数据流入和流出Processor的通道，因此它会识别输入或输出一个Processor的数据的类型和维度，不匹配的类型和维度的数据无法进入Port。
+### Methods：
+* GetDataType
+* GetDimensions
+* GetName
+
