@@ -25,6 +25,7 @@ YAP项目用于构建数据处理的流水线，用于医学图像的重建、�
 
 ## 项目简介
 * BasicRecon
+
     定义了基本的磁共振成像重建算法，其中的每一个处理模块称为一个processor。
 * [Interface] (YapSdk)
 
@@ -36,4 +37,5 @@ YAP项目用于构建数据处理的流水线，用于医学图像的重建、�
 
     Basic项目的单元测试。
 * PipelineConstructor
+
     将若干个处理模块（processor）连接起来从而构建出数据处理的流水线。
