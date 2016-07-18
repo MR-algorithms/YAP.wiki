@@ -1,32 +1,31 @@
-## IProcessorManager
-（作为ProcessorManager的接口）一个流水线可能会包含若干个Processor，ProcessorManager类用来管理流水线中的Processor。包括获取某一个Processor，释放Processor等。
+## IProcessorManager(ProcessorManagerImp)
+ProcessorManager类负责管理插件（plugin）里面的所有processor，它包含所有processor的相关信息。IProcessorManager是ProcessorManager的接口，并且从它派生出了ProcessorManagerImp。
+
 ### Methods：
 * GetFirstProcessor
-
-       获得插件(plugin)里面的第一个processor.
+       获得插件(plugin)里面的第一个processor。
 * GetNextProcessor
-
-       获得当前processor的下一个processor.
+       获得当前processor的下一个processor。
 * GetProcessor
-
-       获得某个特定的processor.
+       获得某个特定的processor。
 * Release
+       释放掉容器里面的所有processor。
 
-       释放掉容器里面的所有processor.
+## IProcessor(ProcessorImp)
 
-## IProcessor
-定义Processor，规定一个Processor需要实现哪些方法。
-每个Processor会有若干个Port，用来输入和输出数据。
-每个Processor可能会有Property的设置。
+IProcessor是Processor的接口，从它派生出了ProcessorImp。Processor类定义了processor，规定一个processor需要实现哪些方法。
+每个processor会有若干个端口（port），用来输入和输出数据。
+每个processor可能会有各种属性（property）。
+
 ### Methods：
-* Clone: 复制当前Processor的实例。
-* Release: 释放当前Processor的资源。
+* Clone: 复制当前processor的实例。
+* Release: 释放当前processor的资源。
 * Input: 向当前处理模块馈送数据。
 * Link: 将指定处理模块的输入端口链接到当前模块指定的输出端口上。
-* GetClassId: 获得某种Processor的ID。
-* GetInstanceId: 获得某种Processor一个实例的ID。
-* SetClassId: 设置某种Processor的ID。
-* SetInstanceId: 设置某种Processor一个实例的ID。
+* GetClassId: 获得某种processor的ID。
+* GetInstanceId: 获得某种processor一个实例的ID。
+* SetClassId: 设置某种processor的ID。
+* SetInstanceId: 设置某种processor一个实例的ID。
 * GetInputPortEnumerator:
 * GetOutputPortEnumerator:
 * GetProperties: 获得属性访问接口。
@@ -34,7 +33,7 @@
 * UpdateProperties: 接口用户调用这个函数来通知模块利用参数空间中的参数更新属性。
 
 ## IPropertyEnumerator
-每个Processor可能会有若干Property的输入，IPropertyEnumerator用来获取不同Property。
+每个processor可能会有若干property的输入，IPropertyEnumerator用来获取不同property。
 ### Methods：
 * GetFirst
 * GetNext
