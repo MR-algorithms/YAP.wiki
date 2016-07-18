@@ -1,10 +1,18 @@
 ## IProcessorManager
-一个流水线可能会包含若干个Processor，ProcessorManager类用来管理流水线中的Processor。包括获取某一个Processor，释放Processor等。
+（作为ProcessorManager的接口）一个流水线可能会包含若干个Processor，ProcessorManager类用来管理流水线中的Processor。包括获取某一个Processor，释放Processor等。
 ### Methods：
 * GetFirstProcessor
+
+       获得插件(plugin)里面的第一个processor.
 * GetNextProcessor
+
+       获得当前processor的下一个processor.
 * GetProcessor
+
+       获得某个特定的processor.
 * Release
+
+       释放掉容器里面的所有processor.
 
 ## IProcessor
 定义Processor，规定一个Processor需要实现哪些方法。
