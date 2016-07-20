@@ -13,7 +13,7 @@ ProcessorManager类负责管理插件（plugin）里面的所有processor，它�
 
 ## IProcessor(CProcessorImp)
 
-IProcessor是Processor的接口，从它派生出了CProcessorImp。Processor类定义了processor，规定一个processor需要实现哪些方法。
+IProcessor是Processor类的接口，从它派生出了CProcessorImp。Processor类定义了processor，规定一个processor需要实现哪些方法。
 每个processor会有若干个端口（port），用来输入和输出数据。
 每个processor可能会有各种属性（property）。
 
@@ -44,7 +44,7 @@ IProcessor是Processor的接口，从它派生出了CProcessorImp。Processor类
   接口用户调用这个函数来通知模块利用参数空间中的参数更新属性。
 
 ## IPropertyEnumerator(CPropertyEnumeratorImp)
-IPropertyEnumerator是PropertyEnumerator的接口，从它派生出CPropertyEnumeratorImp。每个processor可能会有若干property，PropertyEnumerator类用来保存所有的property。
+IPropertyEnumerator是PropertyEnumerator类的接口，从它派生出CPropertyEnumeratorImp。每个processor可能会有若干property，PropertyEnumerator类用来保存所有的property。
 ### Methods：
 * GetFirst：
   获得属性容器里面的第一个属性。
@@ -54,7 +54,7 @@ IPropertyEnumerator是PropertyEnumerator的接口，从它派生出CPropertyEnum
   获得容器里某个特定的属性。
 
 ## IProperty(CProperty)
-* IProperty是Property的接口，从它派生出CProperty。Property类定义了property，规定property的名字，类型，和对该property的描述。
+* IProperty是Property类的接口，从它派生出CProperty。Property类定义了property，规定property的名字，类型，和对该property的描述。
 * 针对property的类型，我们又定义了四种PropertyType（枚举变量），分别是PropertyBool、PropertyInt、PropertyFloat和PropertyString。
 
 ### Methods:
@@ -66,7 +66,7 @@ IPropertyEnumerator是PropertyEnumerator的接口，从它派生出CPropertyEnum
   获得对于某个属性的具体描述。
 
 ## IPortEnumerator(CPortEnumerator)
-IPortEnumerator是PortEnumerator的接口，从它派生出CPortEnumerator。每个processor会有输入和输出端口(port)若干个，PortEnumerator用来保存这些的port。
+IPortEnumerator是PortEnumerator类的接口，从它派生出CPortEnumerator。每个processor会有输入和输出端口(port)若干个，PortEnumerator用来保存这些的port。
 
 ### Methods:
 * GetFirstPort：
@@ -77,7 +77,7 @@ IPortEnumerator是PortEnumerator的接口，从它派生出CPortEnumerator。每
   获得容器里某个特定的端口。
 
 ## IPort(CPort)
-IPort是Port的接口，从它派生出了CPort。Port类是数据流入和流出rocessor的端口，因此它会识别输入或输出一个processor的数据的类型和维度，不匹配的类型和维度的数据无法进入port。
+IPort是Port类的接口，从它派生出了CPort。Port类是数据流入和流出rocessor的端口，因此它会识别输入或输出一个processor的数据的类型和维度，不匹配的类型和维度的数据无法进入port。
 
 ### Methods：
 * GetDataType：
@@ -87,3 +87,15 @@ IPort是Port的接口，从它派生出了CPort。Port类是数据流入和流�
 * GetName：
   获得某个端口的名字。
 
+## IData(CDataImp)
+IData是Data类的接口，从它派生出了CDataImp。Data类负责管理数据。
+
+### Methods:
+* GetData:
+获得数据。
+* GetDataType:
+获得数据的类型。
+* GetDimensions: 
+获得数据的维度信息。
+
+## IDimensions(CDimensionsImp)
