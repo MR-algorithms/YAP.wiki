@@ -18,6 +18,7 @@ YAP项目用于构建数据处理的流水线，用于医学图像的重建、�
 * [Boost](http://www.boost.org/)
 * [FFTW](http://www.fftw.org/)
 * [Armadillo](http://arma.sourceforge.net/download.html)
+* [Qt](http://www.qt.io)
 
 第三方软件的具体安装说明，可参见上述网站，或者[这里](ThirdPartyInstallation)。
 
