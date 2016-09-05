@@ -1,1 +1,5 @@
-项目支持：华东师范大学上海市磁共振重点实验室，上海卡勒幅磁共振技术有限公司，上海纽迈电子科技公司
+Supported by：
+
+**Shanghai Key Laboratory of Magnetic Resonance**, East China Normal University; 
+
+**Shanghai Colorful** MR Tech Co. Ltd, and **Shanghai Niumag** Electronics Tech Co. Ltd.
