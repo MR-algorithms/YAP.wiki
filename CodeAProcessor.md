@@ -1,12 +1,12 @@
-为了实现自己的Processor类，首先从ProcessorImpl派生自己的Processor类，然后编写类的构造函数，改写纯虚函数Clone()、Input()。具体步骤如下：
+为了实现自己的Processor类，首先从`ProcessorImpl`派生自己的Processor类，然后编写类的构造函数，改写纯虚函数`Clone()`、`Input()`。具体步骤如下：
 
 **1. 从类ProcessorImpl派生自己的Processor类：**
 
-`
+```
 class ComplexSplitter :public ProcessorImpl
 {
 public:
-	ComplexSplitter();;
+	ComplexSplitter();
 	~ComplexSplitter();
 
 protected:
@@ -14,7 +14,7 @@ protected:
 	virtual bool Input(const wchar_t * port, IData * data) override;
     ...
 };
-`
+```
 
 **2. 编写类的构造函数**
 
