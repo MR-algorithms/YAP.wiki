@@ -1,13 +1,6 @@
 ## Processor开发者篇
-### 什么是Processor？
- 
-一个数据处理流水线由若干Processor组成，每个processor负责一种特定的功能，不同的processor有不同的功能（如：傅里叶变换，填零，导出JPEG图片等等），不同的功能组合达到人们想要的数据处理效果（如对k空间数据进行图形重建）。
-
-processor有类名，在声明创建一个processor后还有实例名，在一条流水线中，可以有同类名但是不同实例名的若干processor，这些processor虽然实现同样的功能，但是由于可能输入不同的参数，会对数据有不同的处理。processor的参数支持系统变量空间，用过LinkProperty函数可以将指定名称的属性与参数空间的参数关联。
-
-每个processor必须有一个输入端口（input），用来接收数据并触发processor工作。根据不同功能的需求，一个processor可能会有多个输入端口。输出端口用来输出processor处理过后的数据，并通过Link函数将数据挂接到下一个processor的输入端口，每个processor可以有一个或多个输出端口，甚至可能出现没有输出端口的情况（如JpegExporter）。
-
-#### 如何编写processor？
+### [什么是Processor？](WhatsProcessor)
+### 如何编写processor？
     
 为了实现自己的Processor类，首先从ProcessorImpl派生自己的Processor类，然后编写类的构造函数，改写纯虚函数Clone()、Input()。具体步骤如下：
 
