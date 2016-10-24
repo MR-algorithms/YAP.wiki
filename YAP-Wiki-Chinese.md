@@ -24,7 +24,7 @@ YAP项目用于构建数据处理的流水线，用于医学图像的重建、�
 
 ## 体系结构
 ## 使用指南
-### [Q & A](QuestionsAndAnswers)
+### [Q & A](Q&A)
 
 ## 项目简介
 * BasicRecon
