@@ -1,15 +1,97 @@
 ## Processor开发者篇
-#### 1. 什么是Processor？
-
+### 什么是Processor？
+ 
 一个数据处理流水线由若干Processor组成，每个processor负责一种特定的功能，不同的processor有不同的功能（如：傅里叶变换，填零，导出JPEG图片等等），不同的功能组合达到人们想要的数据处理效果（如对k空间数据进行图形重建）。
 
 processor有类名，在声明创建一个processor后还有实例名，在一条流水线中，可以有同类名但是不同实例名的若干processor，这些processor虽然实现同样的功能，但是由于可能输入不同的参数，会对数据有不同的处理。processor的参数支持系统变量空间，用过LinkProperty函数可以将指定名称的属性与参数空间的参数关联。
 
-每个processor必须有一个输入端口（input），用来接收数据并触发processor工作。根据不同功能的需求，一个processor可能会有多个输入端口。输出端口用来输出processor处理过后的数据，并通过Link函数将数据挂接到下一个processor的输入端口，每个processor可以有一个或多个输出端口，甚至可能出现没有输出端口的情况（如JepgExporter）。
+每个processor必须有一个输入端口（input），用来接收数据并触发processor工作。根据不同功能的需求，一个processor可能会有多个输入端口。输出端口用来输出processor处理过后的数据，并通过Link函数将数据挂接到下一个processor的输入端口，每个processor可以有一个或多个输出端口，甚至可能出现没有输出端口的情况（如JpegExporter）。
 
----
+#### 如何编写processor？
+    
+为了实现自己的Processor类，首先从ProcessorImpl派生自己的Processor类，然后编写类的构造函数，改写纯虚函数Clone()、Input()。具体步骤如下：
 
-#### 2. 开发Processor需要实现哪些接口函数？
+**1. 从类ProcessorImpl派生自己的Processor类：**
+
+```
+class ComplexSplitter :public ProcessorImpl
+{
+public:
+	ComplexSplitter();;
+	~ComplexSplitter();
+
+protected:
+	virtual IProcessor * Clone() override;
+	virtual bool Input(const wchar_t * port, IData * data) override;
+    ...
+};
+```
+
+**2. 编写类的构造函数**
+
+在构造函数中调用基类的构造函数，并将Processor类的标识字符串（类名）传递给基类；调用AddInput(), AddOutput()函数，为Processor添加输入及输出端口；调用AddProperty()为处理器添加属性等。
+```
+ComplexSplitter::ComplexSplitter() :
+	ProcessorImpl(L"ComplexSplitter")
+{
+	AddInput(L"Input", YAP_ANY_DIMENSION, DataTypeComplexDouble);
+	AddOutput(L"Real", YAP_ANY_DIMENSION, DataTypeDouble);
+	AddOutput(L"Imaginary", YAP_ANY_DIMENSION, DataTypeDouble);
+}
+```
+
+**3. 编写Clone()函数**
+
+返回克隆的Processor对象，建议按如下方式实现：
+
+```
+Yap::IProcessor * Yap::ComplexSplitter::Clone()
+{
+	return new(nothrow) ComplexSplitter(*this);
+}
+```
+
+**4. 编写Input()函数**
+
+Input()函数中，处理器根据当前数据输入的端口，决定是否进行计算，并根据情况将计算的结果馈送如特定的输出端口。函数中可根据需要，对于输入数据的维度、类型等信息进行合法性检查，如果维度或类型信息不正确，则函数返回false.
+
+```
+bool ComplexSplitter::Input(const wchar_t * port, IData * data)
+{
+    if (wstring(port) != L"Input" )
+    	return false;
+    
+    if (data->GetDataType() != DataTypeComplexDouble)
+    	return false;
+    
+    DataHelper input_data(data);
+    
+    auto want_real = OutportLinked(L"Real");
+    auto want_imaginary = OutportLinked(L"Imaginary");
+    
+    //one, two and three dimension(s), ANY　DIMENSION
+    auto size = static_cast<unsigned int> (input_data.GetDataSize());
+    auto data_array = GetDataArray<complex<double>>(data);
+    
+    if (want_real)
+    {
+    	auto real_data = YapShared(new Yap::DoubleData(data->GetDimensions()));
+    	ExtractReal(data_array, GetDataArray<double>(real_data.get()), size);
+    	Feed(L"Real", real_data.get());
+    }
+    else if (want_imaginary)
+    {
+    	auto imaginary_data = YapShared(new Yap::DoubleData(data->GetDimensions()));
+    	ExtractImaginary(data_array, GetDataArray<double>(imaginary_data.get()), size);
+    	Feed(L"Imaginary", imaginary_data.get());
+    }
+    
+    return true;
+}
+
+```
+
+### 1. 开发Processor需要实现哪些接口函数？
 
 模块接口类IProcessor一共有12个纯虚函数需要继承类实现，分别是：
 - **Clone()**，返回一个当前实例的复制体。
@@ -27,13 +109,6 @@ processor有类名，在声明创建一个processor后还有实例名，在一�
 
 ---
 
-#### 3. 开发一个processor最简单的方式是什么？    必须实现哪些函数？
-    
-我们已经提供了一个帮助实现processor的类ProcessorImpl， 它继承自IProcessor和SharedObjectImpl类。ProcessorImpl类提供了许多函数帮助Processor的开发者，简化开发。
-
-在继承ProcessorImpl以后，每个processor必须实现三个函数，分别是Input(),Clone()和OnInit()。其中Input()和Clone()继承自IProcessor类的纯虚函数，OnInit()继承自辅助实现类ProcessorImpl的纯虚函数。
-    
-- OnInit()，纯虚函数，每个processor的开发人员必须在自己的processor中实现这个函数，主要进行输入输出端口和参数的添加。
 
 ---
 
