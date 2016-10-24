@@ -1,4 +1,4 @@
-## IProcessorManager(CProcessorManagerImp)
+## IProcessorManager接口
 ProcessorManager类负责管理插件（plugin）里面的所有processor，它包含所有processor的相关信息。IProcessorManager是ProcessorManager的接口，并且从它派生出了CProcessorManagerImp。
 
 ### Methods：
