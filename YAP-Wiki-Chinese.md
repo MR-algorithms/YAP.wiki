@@ -23,6 +23,8 @@ YAP项目用于构建数据处理的流水线，用于医学图像的重建、�
 第三方软件的具体安装说明，可参见上述网站，或者[这里](ThirdPartyInstallation)。
 
 ## 体系结构
+## 使用指南
+### [Q & A](QuestionsAndAnswers)
 
 ## 项目简介
 * BasicRecon
@@ -40,3 +42,4 @@ YAP项目用于构建数据处理的流水线，用于医学图像的重建、�
 * PipelineConstructor
 
     将若干个处理模块（processor）连接起来从而构建出数据处理的流水线。
+
