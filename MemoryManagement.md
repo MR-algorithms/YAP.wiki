@@ -11,3 +11,5 @@ YAP项目中的内存分配有两种，动态分配（IDynamicObject）和共享
 - 为了方便使用SharedObject类，引入SmartPtr类进行包装，能够使得用到数据的类自动调用Lock()和Release()。
 
 
+
+
