@@ -10,7 +10,7 @@ C:\Program Files(x86)\Microsoft Visual Studio 14.0\VC\bin 目录下面（这里V
 lib /machine:x64 /def:libfftw3-3.def，
 lib /machine:x64 /def:libfftw3f-3.def，
 lib /machine:x64 /def:libfftw3l-3.def，
-以上命令是针对64位操作系统的，如果是32位的，只需将machine:x64改为machine:ix86；
+以上命令是针对64位的，如果是32位的，只需将machine:x64改为machine:ix86；
 * 运行完上述命令后，会在C:\Program Files (x86)\Microsoft Visual Studio 14.0\VC\bin下生成以下文件：
 libfftw3-3.exp和libfftw3-3.lib，
 libfftw3f-3.exp和libfftw3f-3.lib，
