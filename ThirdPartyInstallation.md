@@ -28,12 +28,9 @@ libfftw3l-3.exp和libfftw3l-3.lib.
 * 下载[log4cplus](https://sourceforge.net/projects/log4cplus/files/)。这里以版本[log4cplus-2.0.0-rc1](https://sourceforge.net/projects/log4cplus/files/log4cplus-stable/2.0.0/)为例。
 * 解压。这里以解压到D:\ThirdParty\log4cplus-2.0.0-rc1目录下为例。
 * 编译。在根目录下找到msvc14文件夹，打开项目log4cplus.sln，编译里面的项目log4cplus（用于生成动态库log4cplusD.dll、log4cplusD.lib）和log4cplusS（用于生成静态库log4cplusSD.lib）；编译完成后，在D:\ThirdParty\log4cplus-2.0.0-rc1目录下新建lib文件夹，将log4cplusD.lib和log4cplusSD.lib拷贝到lib文件夹中。  
-PS：在编译的时候注意Character Set选项应和使用连接库的项目保持一致（该选项在Property -> Configuration Properties -> General里）
-* 使用。在需要使用到log4cplus的项目运行路径下添加log4cplus.dll；在project的properties里添加配置：
+**PS**：在编译的时候注意Character Set选项应和使用连接库的项目保持一致（该选项在Property -> Configuration Properties -> General里）
+* 使用。在需要使用到log4cplus的项目运行路径下添加log4cplus.dll；在project的properties里添加配置：  
   ● properties -> configuration properties -> VC++ Directories -> Include Directories : +D:\ThirdParty\log4cplus-2.0.0-rc1\include  
-
   ● properties -> configuration properties -> VC++ Directories -> Library Directories : +D:\ThirdParty\log4cplus-2.0.0-rc1\lib  
-
   ● properties -> configuration properties -> C/C++ -> Additional Include Directories ： +D:\ThirdParty\log4cplus-2.0.0-rc1  
-
   ● properties -> configuration properties -> Linker -> Input -> Additional Dependencies : +log4cplusD.lib  
