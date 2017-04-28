@@ -23,3 +23,6 @@ libfftw3l-3.exp和libfftw3l-3.lib.
 * 下载底层矩阵运算库[BLAS](http://arma.sourceforge.net/download.html)和[LAPACK](http://arma.sourceforge.net/download.html)，在该网页下面有链接，其中有不同的版本，这里下载64位的Debug版，将它解压到D：\Armadillo\armadillo-7.200.2目录下；
 * 在VS2015中打开Yap工程文件，右键选择BasicRecon项目点击Properties，依次选择Configuration Properties -> VC++ Directories -> Library Directories,把D:\Armadillo\armadillo-7.200.2\LAPACK_Debug_x64加进去，再选择C/C++ -> General -> Additional Include Directories,把D:\Armadillo\armadillo-7.200.2\include加进去，最后Linker -> Input -> Additional Dependencies,在里面加入blas_win64_MTd.lib和lapack_win64_MTd.lib；
 * 把D:\Armadillo\armadillo-7.200.2\LAPACK_Debug_x64里面的blas_win64_MTd.dll和lapack_win64_MTd.dll拷贝到项目生成的.exe文件所在目录下。
+
+# Log4cplus
+* 下载[log4cplus](https://sourceforge.net/projects/log4cplus/files/)
